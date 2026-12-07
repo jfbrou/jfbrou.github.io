@@ -1,0 +1,117 @@
+:root {
+  color-scheme: light;
+  --navy: #002855;
+  --green: #26d07c;
+  --link-hover: #087245;
+  --ink: #263746;
+  --muted: #505d69;
+  --rule: #dbe1e6;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: white;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+body::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(to right, var(--green) 17%, var(--navy) 17%);
+}
+h1, h2, h3, p { margin: 0; }
+a { color: var(--navy); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: .18em; }
+:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.skip-link { position: absolute; z-index: 1; padding: .5rem 1rem; background: white; transform: translateY(-150%); }
+.skip-link:focus { transform: none; }
+
+.site-layout {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding: 2rem clamp(1.25rem, 4vw, 2.8rem) 3rem;
+  display: grid;
+  grid-template-columns: minmax(9rem, 19%) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.6rem, 5vw, 3.5rem);
+}
+.sidebar { position: sticky; top: 2rem; }
+.site-name { display: inline-block; font-size: clamp(1.56rem, 3.1vw, 2.06rem); line-height: 1.02; font-weight: 600; letter-spacing: -.055em; }
+.site-name span { display: block; }
+.affiliation { margin-top: .8rem; color: var(--muted); font-size: .8125rem; line-height: 1.45; }
+.sidebar nav { display: flex; flex-direction: column; align-items: flex-start; margin-top: 1.8rem; }
+.sidebar nav a { position: relative; display: inline-flex; align-items: center; min-height: 1.625rem; padding-left: 1rem; color: var(--muted); font-size: .875rem; }
+.sidebar nav [aria-current="page"] { color: var(--navy); font-weight: 600; }
+.sidebar nav [aria-current="page"]::before { content: ""; position: absolute; left: 0; height: 1.1rem; width: 4px; background: var(--green); }
+
+h1 { color: var(--navy); font-size: clamp(2.125rem, 4.6vw, 3rem); line-height: 1.04; font-weight: 500; letter-spacing: -.045em; margin: -.18rem 0 1.5rem; }
+h2 { color: var(--navy); font-size: 1.125rem; line-height: 1.3; font-weight: 600; letter-spacing: -.022em; padding-bottom: .45rem; border-bottom: 1px solid var(--navy); }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8rem, .9fr); column-gap: .75rem; align-items: start; }
+.intro p { line-height: 1.55; }
+.intro .lead { margin-bottom: 1rem; color: var(--navy); font-size: clamp(1.375rem, 2.65vw, 1.75rem); line-height: 1.22; letter-spacing: -.03em; }
+.portrait { display: block; width: 100%; height: auto; }
+.contact { margin-top: 2.125rem; }
+address { margin: .9rem 0 0; color: var(--muted); font-size: .875rem; font-style: normal; line-height: 1.55; }
+.email { display: block; width: fit-content; max-width: 100%; overflow-wrap: anywhere; margin-bottom: .6rem; text-decoration: underline; text-underline-offset: .18em; }
+.profiles { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.1rem; font-size: .8125rem; }
+
+.paper-group + .paper-group { margin-top: 1.55rem; }
+.paper { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
+.paper h3 { color: var(--navy); font-size: clamp(1rem, 1.7vw, 1.125rem); font-weight: 500; line-height: 1.22; letter-spacing: -.014em; text-wrap: pretty; }
+.authors, .venue { margin-top: .125rem; color: var(--muted); font-size: .875rem; line-height: 1.4; }
+.authors a { color: inherit; }
+.journal { color: var(--green); font-weight: 600; }
+.status { font-size: .8125rem; }
+.paper-actions {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 1rem;
+  margin-top: .2rem;
+}
+/* The native disclosure and the PDF share a line, with the abstract below both. */
+.paper-actions details { display: contents; }
+.paper-actions details::details-content { display: contents; }
+.paper-actions summary, .pdf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  min-height: 1.65rem;
+  color: var(--navy);
+  font: 500 .8125rem/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+}
+.paper-actions summary { grid-area: 1 / 1; list-style: none; }
+.paper-actions summary::-webkit-details-marker { display: none; }
+.pdf-link { grid-area: 1 / 2; }
+@media (any-hover: hover) {
+  .paper-actions summary:hover { color: var(--green); }
+}
+.pdf-link:hover { color: var(--link-hover); text-decoration: none; }
+.paper-actions details:not([open]) .expanded, .paper-actions details[open] .collapsed { display: none; }
+.abstract-text { grid-column: 1 / -1; grid-row: 2; max-width: 71ch; margin: .5rem 0 .15rem; padding-left: .875rem; border-left: 3px solid var(--green); font-size: .875rem; line-height: 1.55; }
+.paper-actions details:not([open]) .abstract-text { display: none; }
+
+@media (max-width: 44rem) {
+  .site-layout { display: block; padding-top: 1.1rem; }
+  .sidebar { position: static; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; border-bottom: 1px solid var(--rule); padding-bottom: .75rem; margin-bottom: 1.45rem; }
+  .site-name { font-size: 1.35rem; }
+  .site-name span { display: inline; }
+  .affiliation { margin-top: .25rem; font-size: .75rem; }
+  .sidebar nav { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 1rem; max-width: 100%; margin: 0; }
+  .sidebar nav a { min-height: 2rem; padding: 0; }
+  .sidebar nav [aria-current="page"]::before { bottom: 0; height: 3px; width: 100%; }
+  h1 { margin: 0 0 1.15rem; }
+}
+@media (max-width: 30rem) {
+  .sidebar { flex-direction: column; align-items: flex-start; }
+  .intro { display: flex; flex-direction: column; gap: 1rem; }
+  .portrait { order: -1; width: 11.75rem; max-width: 100%; margin-left: -.7rem; }
+  .contact { margin-top: 1.4rem; }
+}
+@media (pointer: coarse) {
+  .sidebar nav a, .paper-actions summary, .pdf-link { min-height: 44px; min-width: 44px; }
+  .email, .profiles a { display: flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .email { margin-bottom: 0; }
+}
