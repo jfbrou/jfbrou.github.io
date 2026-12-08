@@ -2,7 +2,6 @@
   color-scheme: light;
   --navy: #002855;
   --green: #26d07c;
-  --link-hover: #087245;
   --ink: #263746;
   --muted: #505d69;
   --rule: #dbe1e6;
@@ -21,7 +20,7 @@ body::before {
 }
 h1, h2, h3, p { margin: 0; }
 a { color: var(--navy); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: .18em; }
+a:hover { color: var(--green); text-decoration: underline; text-underline-offset: .18em; }
 :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 .skip-link { position: absolute; z-index: 1; padding: .5rem 1rem; background: white; transform: translateY(-150%); }
 .skip-link:focus { transform: none; }
@@ -62,14 +61,14 @@ h2 { color: var(--navy); font-size: 1.125rem; line-height: 1.3; font-weight: 600
 .contact { margin-top: 1.375rem; }
 address { margin: .9rem 0 0; color: var(--muted); font-size: .875rem; font-style: normal; line-height: 1.55; }
 .email { display: block; width: fit-content; max-width: 100%; overflow-wrap: anywhere; margin-bottom: .6rem; }
-.sidebar nav a:hover, .email:hover { color: var(--link-hover); text-decoration: none; }
+.sidebar nav a:hover, .email:hover, .pdf-link:hover { color: var(--green); text-decoration: none; }
 .profiles { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.1rem; font-size: .8125rem; }
 
 .paper-group + .paper-group { margin-top: 1.55rem; }
 .paper { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
 .paper h3 { color: var(--navy); font-size: clamp(1rem, 1.7vw, 1.125rem); font-weight: 500; line-height: 1.22; letter-spacing: -.014em; text-wrap: pretty; }
 .authors, .venue { margin-top: .125rem; color: var(--muted); font-size: .875rem; line-height: 1.4; }
-.authors a { color: inherit; }
+:where(.authors) a { color: inherit; }
 .journal { color: var(--green); font-weight: 600; }
 .status { font-size: .8125rem; }
 .paper-actions {
@@ -98,7 +97,6 @@ address { margin: .9rem 0 0; color: var(--muted); font-size: .875rem; font-style
 @media (any-hover: hover) {
   .paper-actions summary:hover { color: var(--green); }
 }
-.pdf-link:hover { color: var(--link-hover); text-decoration: none; }
 .paper-actions details:not([open]) .expanded, .paper-actions details[open] .collapsed { display: none; }
 .abstract-text { grid-column: 1 / -1; grid-row: 2; margin: .5rem 0 .15rem; padding-left: .875rem; border-left: 3px solid var(--green); font-size: .875rem; line-height: 1.55; }
 .paper-actions details:not([open]) .abstract-text { display: none; }
