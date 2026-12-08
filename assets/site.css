@@ -89,7 +89,7 @@ address { margin: .9rem 0 0; color: var(--muted); font-size: .875rem; font-style
   align-items: center;
   gap: .3em;
   min-height: 1.65rem;
-  color: var(--navy);
+  color: #64768a;
   font: 500 .8125rem/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
   cursor: pointer;
   text-decoration: none;
