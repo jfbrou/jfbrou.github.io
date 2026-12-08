@@ -61,7 +61,8 @@ h2 { color: var(--navy); font-size: 1.125rem; line-height: 1.3; font-weight: 600
 .portrait { grid-area: portrait; display: block; width: 83%; height: auto; }
 .contact { margin-top: 1.375rem; }
 address { margin: .9rem 0 0; color: var(--muted); font-size: .875rem; font-style: normal; line-height: 1.55; }
-.email { display: block; width: fit-content; max-width: 100%; overflow-wrap: anywhere; margin-bottom: .6rem; text-decoration: underline; text-underline-offset: .18em; }
+.email { display: block; width: fit-content; max-width: 100%; overflow-wrap: anywhere; margin-bottom: .6rem; }
+.sidebar nav a:hover, .email:hover { color: var(--link-hover); text-decoration: none; }
 .profiles { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.1rem; font-size: .8125rem; }
 
 .paper-group + .paper-group { margin-top: 1.55rem; }
