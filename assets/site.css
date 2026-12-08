@@ -39,7 +39,7 @@ a:hover { color: var(--green); text-decoration: underline; text-underline-offset
   padding-bottom: .75rem;
   border-bottom: 1px solid var(--rule);
 }
-.home-header { margin-bottom: .75rem; }
+.home-header { margin-bottom: clamp(.75rem, 1.5vw, 1.25rem); }
 .site-name { display: inline-block; font-size: clamp(1.56rem, 3.1vw, 2.06rem); line-height: 1.02; font-weight: 600; letter-spacing: -.055em; }
 .affiliation { margin-top: .4rem; color: var(--muted); font-size: .8125rem; line-height: 1.45; }
 .site-header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1rem; max-width: 100%; margin-inline-start: auto; }
@@ -49,20 +49,20 @@ a:hover { color: var(--green); text-decoration: underline; text-underline-offset
 
 h1 { color: var(--navy); font-size: clamp(2.125rem, 4.6vw, 3rem); line-height: 1.04; font-weight: 500; letter-spacing: -.045em; margin: -.18rem 0 1.5rem; }
 h2 { color: var(--navy); font-size: 1.125rem; line-height: 1.3; font-weight: 600; letter-spacing: -.022em; padding-bottom: .45rem; border-bottom: 1px solid var(--navy); }
-.intro {
+.home-content {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(8rem, .9fr);
-  grid-template-rows: 1fr auto;
-  grid-template-areas: "heading portrait" "bio portrait";
-  column-gap: .75rem;
-  align-items: end;
+  max-width: 50rem;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-areas: "heading portrait" "bio portrait" "contact portrait";
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: start;
 }
-.intro h1 { grid-area: heading; }
+.home-content h1 { grid-area: heading; margin: 0 0 .875rem; }
 .bio { grid-area: bio; max-width: 50ch; }
-.intro p { line-height: 1.55; }
-.intro .lead { margin-bottom: 1rem; color: var(--navy); font-size: clamp(1.375rem, 2.65vw, 1.75rem); line-height: 1.22; letter-spacing: -.03em; }
-.portrait { grid-area: portrait; display: block; width: 83%; max-width: 18.875rem; height: auto; }
-.contact { margin-top: 1.375rem; }
+.bio p { line-height: 1.55; }
+.bio .lead { margin-bottom: .875rem; color: var(--navy); font-size: clamp(1.375rem, 2.65vw, 1.75rem); line-height: 1.22; letter-spacing: -.03em; }
+.portrait { grid-area: portrait; display: block; width: 100%; max-width: 18.875rem; height: auto; }
+.contact { grid-area: contact; margin-top: 1.375rem; }
 address { margin: .9rem 0 0; color: var(--muted); font-size: .875rem; font-style: normal; line-height: 1.55; }
 .email { display: block; width: fit-content; max-width: 100%; overflow-wrap: anywhere; margin-bottom: .6rem; }
 .site-header nav a:hover, .email:hover, .pdf-link:hover { color: var(--green); text-decoration: none; }
@@ -112,7 +112,7 @@ address { margin: .9rem 0 0; color: var(--muted); font-size: .875rem; font-style
   h1 { margin: 0 0 1.15rem; }
 }
 @media (max-width: 30rem) {
-  .intro { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "heading" "portrait" "bio"; }
+  .home-content { grid-template-columns: 1fr; grid-template-areas: "heading" "portrait" "bio" "contact"; }
   .portrait { width: 9.75rem; max-width: 100%; margin: 0 0 1rem -.7rem; }
 }
 @media (pointer: coarse) {
